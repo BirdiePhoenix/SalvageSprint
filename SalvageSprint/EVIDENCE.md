@@ -2,18 +2,24 @@
 
 Keep this short. Bullet points, a small table and one diagram or code trace are enough. This is your checkpoint record, not an extra report. Replace the prompts as you work.
 
-Name:
-Exact Unity version:
-Checkpoint commit / repository:
+Name: Felix Johansson
+Exact Unity version: 6000.3.26f1
+Checkpoint commit / repository: 
 Current stage and anything unfinished:
 
 ## Initial prediction
 
 Three observations the rival needs, including one it might not have:
+1. The location of the nearest scrap
+2. Where the obstacles are
+3. When it has picked up scrap
 
 Seeing a pickup across a gap proves / does not prove reachability because:
+- It doesn't prove it, since there might be no way across the gap. 
 
 One question about NPC behaviour:
+- In Shadow of Mordor and Shadow of War, how do they make so the enemies remember if they have encountered or killed
+  the player.
 
 ## One complete trace
 
