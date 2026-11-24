@@ -4,6 +4,26 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
-  m_configObjects: {}
+  m_Scenes:
+  - enabled: 1
+    path: Assets/SalvageSprint/Generated/Scenes/01_Normal.unity
+    guid: c2b7a0e49ede1f74fa84e36fe5b48e83
+  - enabled: 1
+    path: Assets/SalvageSprint/Generated/Scenes/02_Cargo.unity
+    guid: 68e9ce4f820465c43bf0b01dd2c992a1
+  - enabled: 1
+    path: Assets/SalvageSprint/Generated/Scenes/03_Occlusion.unity
+    guid: 945ae8eb10204a34cbef7ed201f86e34
+  - enabled: 1
+    path: Assets/SalvageSprint/Generated/Scenes/04_TargetTaken.unity
+    guid: 778420043bcc41b4babd80466846593a
+  - enabled: 1
+    path: Assets/SalvageSprint/Generated/Scenes/05_Unreachable.unity
+    guid: b726b5d825189f84084d2cd4616c3484
+  - enabled: 1
+    path: Assets/SalvageSprint/Generated/Scenes/06_NoSalvage.unity
+    guid: 9b3e3240e8f9ea34384c8efe62522d72
+  m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 79c04026f943ec24b9e11b593d47ab6e, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 7d9b11a4ccd9a50448763a684747b8b5, type: 3}
   m_UseUCBPForAssetBundles: 0
