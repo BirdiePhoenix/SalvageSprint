@@ -15,6 +15,7 @@ namespace SalvageSprint.Core
 
             int nearest = -1;
             float distance = float.PositiveInfinity;
+            
             foreach (Candidate candidate in observation.Candidates)
             {
                 // Deliberately naive: ignores Visible, Remembered and Blocked.
@@ -30,6 +31,7 @@ namespace SalvageSprint.Core
         {
             if (facts.NeedsDelivery)
                 return new Decision(TaskKind.Deliver, -1, "Cargo held: return to depot");
+            
             return facts.HasUsableTarget
                 ? new Decision(TaskKind.Collect, facts.SelectedTargetId, "Nearest candidate; reselected each tick")
                 : new Decision(TaskKind.Explore, -1, "No candidate: visit the next survey point");

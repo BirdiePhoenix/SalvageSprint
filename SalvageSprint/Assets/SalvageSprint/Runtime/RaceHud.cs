@@ -8,9 +8,12 @@ namespace SalvageSprint
     {
         [SerializeField] private MatchController match;
         [SerializeField] private RivalBrain rival;
+        
         private bool debugVisible = true;
         private GUIStyle title, text;
+        
         public void Configure(MatchController owner, RivalBrain brain) { match = owner; rival = brain; }
+        
         private void Update()
         {
             if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
@@ -19,12 +22,15 @@ namespace SalvageSprint
 
         private void OnGUI()
         {
-            if (match == null || match.State == null) return;
+            if (match == null || match.State == null) 
+                return;
+            
             if (title == null)
             {
                 title = new GUIStyle(GUI.skin.label) { fontSize = 25, fontStyle = FontStyle.Bold };
                 text = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
             }
+            
             float scale = Mathf.Max(.65f, Mathf.Min(Screen.width / 1280f, Screen.height / 800f));
             Matrix4x4 original = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
@@ -44,9 +50,11 @@ namespace SalvageSprint
             {
                 GUI.Box(new Rect(14, height - 147, width - 28, 133), "");
                 int visible = 0, remembered = 0, blocked = 0;
+                
                 if (rival.LastObservation.Candidates != null)
                     foreach (Candidate c in rival.LastObservation.Candidates)
                     { if (c.Visible) visible++; if (c.Remembered) remembered++; if (c.Blocked) blocked++; }
+                
                 GUI.Label(new Rect(30, height - 138, width - 60, 25),
                     match.ScenarioName + "  |  " + DecisionPolicy.Label, text);
                 GUI.Label(new Rect(30, height - 112, width - 60, 25),
@@ -66,7 +74,9 @@ namespace SalvageSprint
                     : match.State.Outcome == MatchOutcome.RivalWins ? "RIVAL WINS" : "DRAW";
                 GUI.Label(new Rect(x + 30, y + 24, 360, 42), result, title);
                 GUI.Label(new Rect(x + 30, y + 73, 360, 30), "Bank scrap at your coloured depot.", text);
-                if (GUI.Button(new Rect(x + 30, y + 118, 360, 42), "PLAY AGAIN")) match.Restart();
+                
+                if (GUI.Button(new Rect(x + 30, y + 118, 360, 42), "PLAY AGAIN")) 
+                    match.Restart();
             }
             GUI.matrix = original;
         }

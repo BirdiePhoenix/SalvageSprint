@@ -11,12 +11,14 @@ namespace SalvageSprint
         [SerializeField] private Transform[] surveyPoints;
         [SerializeField, Min(.05f)] private float decisionInterval = .15f;
         [SerializeField] private bool logDecisionChanges;
+        
         private readonly Dictionary<int, float> failedUntil = new Dictionary<int, float>();
         private RaceActor actor;
         private Navigator navigator;
         private PickupSensor sensor;
         private int rememberedId = -1, surveyIndex;
         private float nextDecision;
+        
         public Decision CurrentDecision { get; private set; }
         public Observation LastObservation { get; private set; }
         public AgentFacts CurrentFacts { get; private set; }
@@ -39,15 +41,23 @@ namespace SalvageSprint
         private void Update()
         {
             if (!match.IsRunning) { navigator.Cancel(); return; }
+            
             TravelStatus travel = navigator.Poll();
-            if (Time.time < nextDecision) return;
+            
+            if (Time.time < nextDecision) 
+                return;
+            
             nextDecision = Time.time + decisionInterval;
+            
             if (travel == TravelStatus.Failed && rememberedId >= 0)
             {
                 failedUntil[rememberedId] = Time.time + 6;
                 LastFailure = "Route failed for pickup " + rememberedId + "; ignore for 6 seconds";
             }
-            if (rememberedId >= 0 && !match.IsAvailable(rememberedId)) rememberedId = -1;
+            
+            if (rememberedId >= 0 && !match.IsAvailable(rememberedId)) 
+                rememberedId = -1;
+            
             if (CurrentDecision.Task == TaskKind.Explore
                 && (travel == TravelStatus.Arrived || travel == TravelStatus.Failed))
                 surveyIndex = (surveyIndex + 1) % surveyPoints.Length;
@@ -58,6 +68,7 @@ namespace SalvageSprint
             bool changed = next.Task != CurrentDecision.Task || next.TargetId != CurrentDecision.TargetId;
             CurrentDecision = next;
             DecisionCount++;
+            
             if (changed && logDecisionChanges)
                 Debug.Log($"[{Time.time:F1}] {next.Task} target={next.TargetId}: {next.Reason}", this);
 
@@ -70,9 +81,11 @@ namespace SalvageSprint
             {
                 rememberedId = next.TargetId;
                 SalvagePickup target = match.GetPickup(next.TargetId);
+                
                 if (target != null && match.IsAvailable(next.TargetId))
                     navigator.Request(next.TargetId, target.transform.position);
-                else navigator.Cancel();
+                else 
+                    navigator.Cancel();
             }
             else
             {

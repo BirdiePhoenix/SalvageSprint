@@ -23,7 +23,26 @@ One question about NPC behaviour:
 
 ## One complete trace
 
-Use one actual situation. Include the observation data, derived facts, selected task and reason, movement request/result, and how feedback affects a later decision. Identify the responsible code locations. A tiny state diagram can accompany this trace.
+Use one actual situation. Include: 
+- the observation data, 
+  - The Rival doesn't always go straight for the closest one, at least not when only one is left.
+- derived facts, 
+  - If a target isn't inside the rivals field of view it doesn't know it exists.
+- selected task and reason, 
+  - It start with Explore, when no scraps are in range
+- movement request/result, 
+  - When exploring it always start by going in the same direction. Everytime it reaches to a new Survey Point it gets
+    a new request
+    
+- and how feedback affects a later decision. 
+  - It will keep on exploring until a new target enters its field of view, then it will start collecting
+
+- Identify the responsible code locations. A tiny state diagram can accompany this trace.
+  - In the method Choose(AgentFacts facts) inside DecisionPolicy it checks if there's a usable target, else it sets
+    TaskKind to Explore.
+  - Inside the RivalBrains Update method it checks if it should explore and then decides to wich surveyPoint it should
+    go to.
+  - The PickupSensor is also responsible since it checks if there is a target in range.
 
 ## Scenario record
 
