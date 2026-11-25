@@ -9,19 +9,23 @@ namespace SalvageSprint
     {
         [SerializeField] private MatchController match;
         [SerializeField, Min(1)] private float radius = 10;
+        
         public float Radius => radius;
         public void Configure(MatchController owner) { match = owner; }
 
         public Observation Capture(RaceActor actor, int rememberedId, Func<int, bool> blocked)
         {
             var candidates = new List<Candidate>();
+            
             foreach (SalvagePickup item in match.Pickups)
             {
-                if (!match.IsAvailable(item.Id)) continue;
+                if (!match.IsAvailable(item.Id)) 
+                    continue;
                 float distance = MatchController.FlatDistanceSquared(transform.position, item.transform.position);
                 bool remembered = item.Id == rememberedId;
                 bool inRange = distance <= radius * radius;
-                if (!inRange && !remembered) continue;
+                if (!inRange && !remembered) 
+                    continue;
                 bool visible = inRange && !Physics.Linecast(transform.position + Vector3.up,
                     item.transform.position + Vector3.up * .6f,
                     match.SightBlockers, QueryTriggerInteraction.Ignore);

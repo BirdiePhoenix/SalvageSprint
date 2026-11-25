@@ -10,6 +10,7 @@ namespace SalvageSprint.Core
         public readonly int Id;
         public readonly float DistanceSquared;
         public readonly bool Available, Visible, Remembered, Blocked;
+        
         public Candidate(int id, float distanceSquared, bool available, bool visible,
             bool remembered = false, bool blocked = false)
         {
@@ -63,11 +64,18 @@ namespace SalvageSprint.Core
         public static TravelStatus Classify(bool onMesh, bool pending, bool completePath,
             bool hasPath, float remainingDistance, float stoppingDistance)
         {
-            if (!onMesh) return TravelStatus.Failed;
-            if (pending) return TravelStatus.Pending;
+            if (!onMesh) 
+                return TravelStatus.Failed;
+            
+            if (pending) 
+                return TravelStatus.Pending;
+            
             if (!completePath || float.IsNaN(remainingDistance) || float.IsInfinity(remainingDistance))
                 return TravelStatus.Failed;
-            if (remainingDistance <= stoppingDistance) return TravelStatus.Arrived;
+            
+            if (remainingDistance <= stoppingDistance) 
+                return TravelStatus.Arrived;
+            
             return hasPath ? TravelStatus.Moving : TravelStatus.Failed;
         }
     }

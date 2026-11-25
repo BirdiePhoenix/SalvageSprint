@@ -12,6 +12,7 @@ namespace SalvageSprint
         private int goalKey = int.MinValue, requestFrame;
         private Vector3 goal, lastProgressPosition;
         private float lastProgressTime;
+        
         public TravelStatus Status { get; private set; } = TravelStatus.Idle;
         public Vector3 Goal => goal;
         public int DestinationRequests { get; private set; }
@@ -20,7 +21,8 @@ namespace SalvageSprint
 
         public void Request(int key, Vector3 destination)
         {
-            if (requested && key == goalKey && (destination - goal).sqrMagnitude < .01f) return;
+            if (requested && key == goalKey && (destination - goal).sqrMagnitude < .01f) 
+                return;
             
             requested = true;
             goalKey = key;
@@ -39,9 +41,11 @@ namespace SalvageSprint
 
         public TravelStatus Poll()
         {
-            if (!requested || Status == TravelStatus.Failed) return Status;
+            if (!requested || Status == TravelStatus.Failed) 
+                return Status;
             
-            if (Time.frameCount == requestFrame) return Status;
+            if (Time.frameCount == requestFrame) 
+                return Status;
             
             if (agent == null || !agent.isOnNavMesh)
             { Status = TravelStatus.Failed; return Status; }
@@ -64,7 +68,8 @@ namespace SalvageSprint
 
         public void Cancel()
         {
-            if (!requested) return;
+            if (!requested) 
+                return;
             
             if (agent != null && agent.isOnNavMesh)
             { agent.isStopped = true; agent.ResetPath(); }

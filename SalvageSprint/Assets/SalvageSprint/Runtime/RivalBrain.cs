@@ -44,7 +44,8 @@ namespace SalvageSprint
             
             TravelStatus travel = navigator.Poll();
             
-            if (Time.time < nextDecision) return;
+            if (Time.time < nextDecision) 
+                return;
             
             nextDecision = Time.time + decisionInterval;
             
@@ -54,7 +55,8 @@ namespace SalvageSprint
                 LastFailure = "Route failed for pickup " + rememberedId + "; ignore for 6 seconds";
             }
             
-            if (rememberedId >= 0 && !match.IsAvailable(rememberedId)) rememberedId = -1;
+            if (rememberedId >= 0 && !match.IsAvailable(rememberedId)) 
+                rememberedId = -1;
             
             if (CurrentDecision.Task == TaskKind.Explore
                 && (travel == TravelStatus.Arrived || travel == TravelStatus.Failed))
