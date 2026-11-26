@@ -20,7 +20,7 @@ namespace SalvageSprint.Core
 
             foreach (Candidate candidate in observation.Candidates) 
             {
-                if (candidate.Id == observation.CurrentTargetId && IsEligible(candidate))
+                if (candidate.Id == observation.CurrentTargetId && IsEligible(candidate) && !candidate.Blocked)
                 {
                     // No cargo, this target selected, keep existing target
                     return new AgentFacts(false, candidate.Id, true);
@@ -33,7 +33,7 @@ namespace SalvageSprint.Core
             foreach (Candidate candidate in observation.Candidates)
             {
                 // Deliberately naive: ignores Visible, Remembered and Blocked.
-                if (IsEligible(candidate) && candidate.DistanceSquared < distance)
+                if (IsEligible(candidate) && candidate.DistanceSquared < distance && !candidate.Blocked)
                 {
                     nearest = candidate.Id; distance = candidate.DistanceSquared;
                 }
@@ -49,9 +49,7 @@ namespace SalvageSprint.Core
                 return new Decision(TaskKind.Deliver, -1, "Cargo held: return to depot");
 
             if (!facts.HasUsableTarget)
-            {
                 return new Decision(TaskKind.Explore, -1, "No eligible known pickup: visit the next survey point");
-            }
 
             string reason = facts.RetainedTarget
                 ? "Retain current eligble target"
