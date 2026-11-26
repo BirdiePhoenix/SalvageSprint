@@ -8,10 +8,24 @@ namespace SalvageSprint.Core
     {
         public const string Label = "Part 1 starter: nearest candidate";
 
+        private static bool IsEligible(Candidate candidate)
+        {
+            return candidate.Available && (candidate.Visible || candidate.Remembered);
+        }
+
         public static AgentFacts Infer(Observation observation)
         {
             if (observation.Carrying)
                 return new AgentFacts(true, -1, false);
+
+            foreach (Candidate candidate in observation.Candidates) 
+            {
+                if (candidate.Id == observation.CurrentTargetId && IsEligible(candidate))
+                {
+                    // No cargo, this target selected, keep existing target
+                    return new AgentFacts(false, candidate.Id, true);
+                }
+            }
 
             int nearest = -1;
             float distance = float.PositiveInfinity;
@@ -19,8 +33,10 @@ namespace SalvageSprint.Core
             foreach (Candidate candidate in observation.Candidates)
             {
                 // Deliberately naive: ignores Visible, Remembered and Blocked.
-                if (candidate.Available && (candidate.Visible || candidate.Remembered) && candidate.DistanceSquared < distance)
-                { nearest = candidate.Id; distance = candidate.DistanceSquared; }
+                if (IsEligible(candidate) && candidate.DistanceSquared < distance)
+                {
+                    nearest = candidate.Id; distance = candidate.DistanceSquared;
+                }
             }
             return new AgentFacts(false, nearest, false);
         }
@@ -31,10 +47,17 @@ namespace SalvageSprint.Core
         {
             if (facts.NeedsDelivery)
                 return new Decision(TaskKind.Deliver, -1, "Cargo held: return to depot");
-            
-            return facts.HasUsableTarget
-                ? new Decision(TaskKind.Collect, facts.SelectedTargetId, "Nearest candidate; reselected each tick")
-                : new Decision(TaskKind.Explore, -1, "No candidate: visit the next survey point");
+
+            if (!facts.HasUsableTarget)
+            {
+                return new Decision(TaskKind.Explore, -1, "No eligible known pickup: visit the next survey point");
+            }
+
+            string reason = facts.RetainedTarget
+                ? "Retain current eligble target"
+                : "Nearest eligible known pickup";
+
+            return new Decision(TaskKind.Collect, facts.SelectedTargetId, reason);
         }
     }
 }
