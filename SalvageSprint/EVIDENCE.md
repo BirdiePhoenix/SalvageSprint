@@ -12,7 +12,7 @@ Current stage and anything unfinished:
 Three observations the rival needs, including one it might not have:
 1. The location of the nearest scrap
 2. Where the obstacles are
-3. When it has picked up scrap
+3. What to do if a scrap is unavailble
 
 Seeing a pickup across a gap proves / does not prove reachability because:
 - It doesn't prove it, since there might be no way across the gap.
@@ -61,7 +61,13 @@ Live walkthrough checked by / recording link if used:
 ## One correction and one independent check
 
 The original weakness and why it happened:
+- The rival will always try to go for the nearest scrap, even if it's not reachble. In the Infer method the code 
+only cares about if the candidates is available and if it is in reach of the rival.
+
 What I changed and why it addresses the cause:
+- I added a check for the visibility of the candidate and if it's blocked or not. This makes the rival ignore 
+targets that that it can't see or reach.
+
 My counterexample or experiment: prediction, observed result, and one limitation:
 
 ## Collaboration and help
