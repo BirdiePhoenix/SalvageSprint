@@ -4,7 +4,7 @@ Keep this short. Bullet points, a small table and one diagram or code trace are 
 
 Name: Felix Johansson
 Exact Unity version: 6000.3.26f1
-Checkpoint commit / repository: 
+Checkpoint commit / repository:
 Current stage and anything unfinished:
 
 ## Initial prediction
@@ -15,7 +15,7 @@ Three observations the rival needs, including one it might not have:
 3. When it has picked up scrap
 
 Seeing a pickup across a gap proves / does not prove reachability because:
-- It doesn't prove it, since there might be no way across the gap. 
+- It doesn't prove it, since there might be no way across the gap.
 
 One question about NPC behaviour:
 - In Shadow of Mordor and Shadow of War, how do they make so the enemies remember if they have encountered or killed
@@ -23,18 +23,18 @@ One question about NPC behaviour:
 
 ## One complete trace
 
-Use one actual situation. Include: 
-- the observation data, 
+Use one actual situation. Include:
+- the observation data,
   - The Rival doesn't always go straight for the closest one, at least not when only one is left.
-- derived facts, 
+- derived facts,
   - If a target isn't inside the rivals field of view it doesn't know it exists.
-- selected task and reason, 
+- selected task and reason,
   - It start with Explore, when no scraps are in range
-- movement request/result, 
+- movement request/result,
   - When exploring it always start by going in the same direction. Everytime it reaches to a new Survey Point it gets
     a new request
-    
-- and how feedback affects a later decision. 
+
+- and how feedback affects a later decision.
   - It will keep on exploring until a new target enters its field of view, then it will start collecting
 
 - Identify the responsible code locations. A tiny state diagram can accompany this trace.
@@ -46,14 +46,14 @@ Use one actual situation. Include:
 
 ## Scenario record
 
-| Scenario | Predicted result | Observed result and short evidence / remaining issue |
-|---|---|---|
-| Normal loop and restart | | |
-| Carrying cargo | | |
-| Hidden / remembered pickup | | |
-| Target taken | | |
-| Unreachable target | | |
-| No usable pickup | | |
+| Scenario | Predicted result | Observed result and short evidence / remaining issue | Completed behaviour |
+|---|---|---|---|
+| Normal loop and restart |I predict that the rival will always go for the closest scrap, since we don't have a way to check visibility or if scrap is blocked |The rival does go for the closest scrap. However, sometimes when the rival doesn't have a visible or remembered target its travel status becomes Failed |After implementing that Explore is the default fallback status, the issue doesn't occure |
+| Carrying cargo |I predict that the rival will work as intended even if it start as Delivering |It works as predicted, but with the same issu as in previous scenario |Read previous Completed behaviour |
+| Hidden / remembered pickup |I predict that the rival will go for the second closest target since it's visible |The rival didn't go for the second closest target as predicted, but instead gets travel status Failed |Since the code only cared about available targets and the range to them it didn't work. After implementing that the rival should ignore blocked targets it works as intended. |
+| Target taken |The rival will change target to the second closest scrap |The rival did change to the second closest target |No visible changes after updated code |
+| Unreachable target |The rival won't do anything since there is no way to handled blocked targets |As predicted it doesn't do anything even if there's other reachable targets |After implementing the handling of blocked targets the rival ignores the unreachable target and goes for the other |
+| No usable pickup |I predict that the rival will explore to try and find an availble target|The rival eplores without any visible issues |No visible changes after updating the code |
 
 Supplied test result, with any added tests identified:
 Live walkthrough checked by / recording link if used:
