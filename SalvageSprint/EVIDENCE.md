@@ -4,8 +4,8 @@ Keep this short. Bullet points, a small table and one diagram or code trace are 
 
 Name: Felix Johansson
 Exact Unity version: 6000.3.26f1
-Checkpoint commit / repository:
-Current stage and anything unfinished:
+Checkpoint commit / repository: https://github.com/BirdiePhoenix/SalvageSprint
+Current stage and anything unfinished: Stage 5, everything is finnished
 
 ## Initial prediction
 
@@ -55,7 +55,7 @@ Use one actual situation. Include:
 | Unreachable target |The rival won't do anything since there is no way to handled blocked targets |As predicted it doesn't do anything even if there's other reachable targets |After implementing the handling of blocked targets the rival ignores the unreachable target and goes for the other |
 | No usable pickup |I predict that the rival will explore to try and find an availble target|The rival eplores without any visible issues |No visible changes after updating the code |
 
-Supplied test result, with any added tests identified:
+Supplied test result, with any added tests identified: No faile tests
 Live walkthrough checked by / recording link if used:
 
 ## One correction and one independent check
@@ -72,6 +72,11 @@ My counterexample or experiment: prediction, observed result, and one limitation
 
 ## Collaboration and help
 
-People I discussed or playtested with:
-Code, sources or substantive tools/AI assistance I used, and how I verified them:
+People I discussed or playtested with: 
+- Jonas Jonasson, Alexander Formiga Johnsson
+
+Code, sources or substantive tools/AI assistance I used, and how I verified them: 
+- I only used the teachers code as assistance
+
 If unfinished: what works, exact reproduction steps, and the help I need:
+- All that should work seem to work
