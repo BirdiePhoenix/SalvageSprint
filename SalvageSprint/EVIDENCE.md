@@ -4,15 +4,15 @@ Keep this short. Bullet points, a small table and one diagram or code trace are 
 
 Name: Felix Johansson
 Exact Unity version: 6000.3.26f1
-Checkpoint commit / repository:
-Current stage and anything unfinished:
+Checkpoint commit / repository: https://github.com/BirdiePhoenix/SalvageSprint
+Current stage and anything unfinished: Stage 5, everything is finnished
 
 ## Initial prediction
 
 Three observations the rival needs, including one it might not have:
 1. The location of the nearest scrap
 2. Where the obstacles are
-3. When it has picked up scrap
+3. What to do if a scrap is unavailble
 
 Seeing a pickup across a gap proves / does not prove reachability because:
 - It doesn't prove it, since there might be no way across the gap.
@@ -55,17 +55,28 @@ Use one actual situation. Include:
 | Unreachable target |The rival won't do anything since there is no way to handled blocked targets |As predicted it doesn't do anything even if there's other reachable targets |After implementing the handling of blocked targets the rival ignores the unreachable target and goes for the other |
 | No usable pickup |I predict that the rival will explore to try and find an availble target|The rival eplores without any visible issues |No visible changes after updating the code |
 
-Supplied test result, with any added tests identified:
+Supplied test result, with any added tests identified: No faile tests
 Live walkthrough checked by / recording link if used:
 
 ## One correction and one independent check
 
 The original weakness and why it happened:
+- The rival will always try to go for the nearest scrap, even if it's not reachble. In the Infer method the code 
+only cares about if the candidates is available and if it is in reach of the rival.
+
 What I changed and why it addresses the cause:
+- I added a check for the visibility of the candidate and if it's blocked or not. This makes the rival ignore 
+targets that that it can't see or reach.
+
 My counterexample or experiment: prediction, observed result, and one limitation:
 
 ## Collaboration and help
 
-People I discussed or playtested with:
-Code, sources or substantive tools/AI assistance I used, and how I verified them:
+People I discussed or playtested with: 
+- Jonas Jonasson, Alexander Formiga Johnsson
+
+Code, sources or substantive tools/AI assistance I used, and how I verified them: 
+- I only used the teachers code as assistance
+
 If unfinished: what works, exact reproduction steps, and the help I need:
+- All that should work seem to work
